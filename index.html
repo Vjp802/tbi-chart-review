@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCALED R18 — Chart Review Training</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+:root{--navy:#003865;--blue:#0066CC;--ltblue:#E8F1FB;--teal:#00786A;--ltteal:#E5F4F2;--red:#C0392B;--ltred:#FDECEA;--amber:#E67E22;--ltamber:#FEF3E2;--green:#1E8449;--ltgreen:#E9F7EF;--g1:#F4F6F8;--g2:#E8EAED;--g3:#CDD2D8;--g4:#8A9BAE;--g5:#4A5568;--g6:#2D3748;--fw:220px;--hh:52px;--mono:'IBM Plex Mono',monospace;--sans:'IBM Plex Sans',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;}html,body{height:100%;overflow:hidden;}
+body{font-family:var(--sans);font-size:13px;color:var(--g6);background:var(--g1);}
+#hdr{height:var(--hh);background:var(--navy);display:flex;align-items:center;padding:0 16px;gap:14px;position:fixed;top:0;left:0;right:0;z-index:100;border-bottom:2px solid #001f3d;}
+.logo{font-family:var(--mono);font-size:15px;font-weight:600;color:#fff;display:flex;align-items:center;gap:8px;}
+.logo .badge{background:var(--blue);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:3px;}
+#ptbanner{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:4px 12px;display:flex;align-items:center;gap:18px;}
+#ptname{font-size:14px;font-weight:600;color:#fff;}
+#ptdetail{font-size:11px;color:rgba(255,255,255,.6);display:flex;gap:12px;flex-wrap:wrap;}
+#prg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;color:#fff;font-size:11px;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;}
+#prg:hover{background:rgba(255,255,255,.18);}
+.dots{display:flex;gap:4px;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:background .3s;}
+.dot.done{background:#4ade80;}.dot.active{background:#facc15;}
+#layout{display:flex;height:100vh;padding-top:var(--hh);}
+#sb{width:var(--fw);background:var(--navy);border-right:1px solid #001f3d;overflow-y:auto;flex-shrink:0;padding-bottom:20px;}
+.sblabel{font-size:9px;font-weight:700;letter-spacing:1.2px;color:rgba(255,255,255,.4);text-transform:uppercase;padding:10px 14px 5px;}
+.sbsec{border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:4px;}
+.ci{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;transition:background .15s;color:rgba(255,255,255,.7);font-size:12px;border-left:3px solid transparent;}
+.ci:hover{background:rgba(255,255,255,.07);}
+.ci.active{background:rgba(0,102,204,.3);border-left-color:var(--blue);color:#fff;font-weight:600;}
+.ci.done .cnum{background:var(--green);color:#fff;}
+.cnum{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;font-family:var(--mono);}
+.ci.active .cnum{background:var(--blue);}
+.cstatus{margin-left:auto;font-size:11px;color:rgba(255,255,255,.35);}
+.ci.done .cstatus{color:#4ade80;}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+#welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px;text-align:center;}
+#welcome h2{font-size:22px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+#welcome p{color:var(--g5);max-width:480px;line-height:1.6;margin-bottom:6px;font-size:13.5px;}
+.startbtn{margin-top:20px;padding:12px 32px;background:var(--blue);color:#fff;border:none;border-radius:5px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans);}
+.startbtn:hover{background:#0055aa;}
+#ca{display:none;flex:1;flex-direction:column;overflow:hidden;}
+#tabbar{height:40px;background:var(--g2);border-bottom:2px solid var(--g3);display:flex;align-items:flex-end;padding:0 12px;gap:2px;flex-shrink:0;}
+.tab{padding:0 16px;height:34px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:500;color:var(--g5);border:1px solid transparent;border-bottom:none;border-radius:4px 4px 0 0;transition:all .15s;white-space:nowrap;position:relative;top:2px;}
+.tab:hover{background:#fff;color:var(--g6);}
+.tab.active{background:#fff;border-color:var(--g3);color:var(--navy);font-weight:600;}
+.tcnt{background:var(--blue);color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;}
+#cbody{flex:1;display:flex;overflow:hidden;}
+#cc{flex:1;overflow-y:auto;padding:16px;background:#fff;}
+#fp{width:310px;border-left:2px solid var(--g2);background:var(--g1);overflow-y:auto;flex-shrink:0;}
+.nc{background:#fff;border:1px solid var(--g2);border-radius:6px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.nch{background:var(--navy);padding:8px 14px;display:flex;align-items:center;justify-content:space-between;}
+.nc.rad .nch{background:#1a4a7a;}.nc.surg .nch{background:#1d5c3e;}.nc.icu .nch{background:#5c3a1d;}.nc.gi .nch{background:#5c1d4a;}
+.ntype{font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.8px;}
+.nmeta{font-size:11px;color:rgba(255,255,255,.6);font-family:var(--mono);}
+.ncb{padding:12px 14px;line-height:1.65;font-size:12.5px;color:var(--g6);}
+.ncb p{margin-bottom:8px;}.ncb p:last-child{margin-bottom:0;}
+.hl{background:#fff3cd;border-radius:2px;padding:0 2px;font-weight:600;}
+.alrt{background:var(--ltred);border-left:3px solid var(--red);padding:6px 10px;border-radius:0 4px 4px 0;margin:8px 0;font-size:12px;}
+.imp{background:var(--ltblue);border-left:3px solid var(--blue);padding:8px 12px;border-radius:0 4px 4px 0;margin:8px 0;}
+.implbl{font-size:10px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.fl{display:flex;gap:8px;margin-bottom:5px;}
+.flbl{font-weight:600;color:var(--navy);min-width:140px;font-size:12px;}
+.fval{color:var(--g6);}
+.ptbl{width:100%;border-collapse:collapse;}
+.ptbl th{background:var(--navy);color:#fff;padding:7px 10px;font-size:11px;text-align:left;font-weight:600;}
+.ptbl td{padding:7px 10px;border-bottom:1px solid var(--g2);font-size:12px;vertical-align:top;}
+.ptbl tr:hover td{background:var(--ltblue);}
+.icd{font-family:var(--mono);font-size:11px;color:var(--blue);font-weight:600;}
+.sa{color:var(--green);font-weight:600;font-size:11px;}
+.sp{color:var(--amber);font-weight:600;font-size:11px;}
+.ltbl{width:100%;border-collapse:collapse;}
+.ltbl th{background:#3d1d5c;color:#fff;padding:7px 10px;font-size:11px;text-align:left;}
+.ltbl td{padding:6px 10px;border-bottom:1px solid var(--g2);font-size:12px;font-family:var(--mono);}
+.ltbl tr:hover td{background:#f8f0ff;}
+.ah{color:var(--red);font-weight:700;}.al{color:var(--blue);font-weight:700;}.an{color:var(--green);}
+#fph{background:var(--teal);padding:10px 14px;position:sticky;top:0;z-index:10;}
+#fph h3{color:#fff;font-size:12px;font-weight:700;}.  #fph p{color:rgba(255,255,255,.7);font-size:10px;margin-top:2px;}
+.fsec{border-bottom:1px solid var(--g2);padding:10px 14px;}
+.fstitle{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--g4);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.fstitle::after{content:'';flex:1;height:1px;background:var(--g2);}
+.ff{margin-bottom:8px;}
+.ff label{display:block;font-size:11px;font-weight:600;color:var(--g5);margin-bottom:2px;}
+.vn{font-family:var(--mono);font-size:9px;color:var(--blue);display:block;margin-bottom:2px;}
+.ff select,.ff input{width:100%;padding:5px 8px;border:1px solid var(--g3);border-radius:4px;font-size:12px;font-family:var(--sans);background:#fff;color:var(--g6);transition:border-color .15s,box-shadow .15s;}
+.ff select:focus,.ff input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,102,204,.15);}
+.fhint{font-size:10px;color:var(--g4);margin-top:2px;font-style:italic;}
+.filled{border-color:var(--teal)!important;background:var(--ltteal)!important;}
+.subbtn{display:block;width:calc(100% - 28px);margin:12px 14px;padding:10px;background:var(--teal);color:#fff;font-weight:700;font-size:13px;border:none;border-radius:5px;cursor:pointer;font-family:var(--sans);transition:background .2s;}
+.subbtn:hover{background:#005a4e;}
+.sbadge{display:none;margin:0 14px 12px;background:var(--ltgreen);border:1px solid var(--green);border-radius:4px;padding:7px 10px;color:var(--green);font-size:12px;font-weight:600;align-items:center;gap:6px;}
+.sbadge.show{display:flex;}
+#pm{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);align-items:center;justify-content:center;}
+#pm.show{display:flex;}
+.mbox{background:#fff;border-radius:8px;width:480px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,.3);overflow:hidden;}
+.mhdr{background:var(--navy);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.mhdr h3{color:#fff;font-size:15px;}.mhdr button{background:none;border:none;color:rgba(255,255,255,.7);font-size:18px;cursor:pointer;}
+.mbody{padding:20px;}
+.prow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--g2);}
+.prow:last-child{border-bottom:none;}
+.pcnum{width:28px;height:28px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0;color:var(--g5);}
+.pcnum.done{background:var(--green);color:#fff;}.pcnum.ip{background:var(--amber);color:#fff;}
+.pbw{height:5px;background:var(--g2);border-radius:3px;margin-top:4px;}
+.pb{height:100%;border-radius:3px;background:var(--teal);transition:width .4s;}
+.mbbanner{background:linear-gradient(135deg,#003865,#0066CC);border-radius:6px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+.mbbanner .mbi{font-size:24px;}.mbbanner h3{color:#fff;font-size:14px;font-weight:700;}.mbbanner p{color:rgba(255,255,255,.7);font-size:11px;margin-top:2px;}
+::-webkit-scrollbar{width:6px;height:6px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--g3);border-radius:3px;}
+</style>
+</head>
+<body>
+<div id="hdr">
+  <div class="logo"><span>SCALED</span><span class="badge">R18</span></div>
+  <div id="ptbanner"><div id="ptname">← Select a case</div><div id="ptdetail"></div></div>
+  <div id="prg" onclick="openPM()"><span>Progress</span><div class="dots" id="pdots"></div><span id="pfrac" style="font-size:10px;color:rgba(255,255,255,.6)">0/8</span></div>
+</div>
+<div id="layout">
+  <div id="sb">
+    <div class="sbsec"><div class="sblabel">Module 0</div>
+      <div class="ci" id="nav-s" onclick="loadS()"><div class="cnum">S</div><div style="font-size:11px;line-height:1.3">Inclusion/Exclusion<br>Screening</div><div class="cstatus" id="sts-s">—</div></div>
+    </div>
+    <div class="sbsec"><div class="sblabel">Module 1 — Abstraction</div><div id="cnl"></div></div>
+  </div>
+  <div id="main">
+    <div id="welcome"><div style="font-size:48px;margin-bottom:16px">🏥</div><h2>SCALED R18 Chart Review Training</h2><p>Simulated EMR for manual chart abstraction practice — no real patient data required.</p><p style="font-size:12px;color:var(--g4)">Select a case from the sidebar. Read the chart, then abstract the manual review variables in the right panel. Compare to the Excel Answer Key when done.</p><button class="startbtn" onclick="loadC(1)">Open Case 1 →</button></div>
+    <div id="ca"><div id="tabbar"></div><div id="cbody"><div id="cc"></div><div id="fp"></div></div></div>
+  </div>
+</div>
+<div id="pm"><div class="mbox"><div class="mhdr"><h3>📊 Progress Tracker</h3><button onclick="closePM()">✕</button></div><div class="mbody" id="pmb"></div></div></div>
+<script>
+const CASES=[
+{id:1,ptName:"James R. [REDACTED]",ptD:["67M","Admit: 03/14/2024","Unit: Neuro-ICU"],sc:"SDH — fall from standing",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 21:42",b:`<p><b>HPI:</b> 67M with HTN and AFib (apixaban) after unwitnessed fall from standing. GCS on arrival <span class="hl">14</span> (E4 V4 M6). Mild headache. No LOC.</p><p><b>Exam:</b> Alert, oriented x3. PERRL 3mm. No focal deficits. Scalp lac right parietal.</p><div class="alrt">⚠ Apixaban held. Neurosurgery consulted.</div>`},
+{t:"Neurosurgery Progress Note",cl:"surg",ts:"Day 2 — 09:15",b:`<p>Neurologically intact. Sequential imaging showing <b>stable evolving SDH</b> — no progression identified on either repeat scan. No surgical intervention. No DVT/PE. No bleeding complications.</p>`}
+],
+rad:[
+{t:"CT Head w/o Contrast — INITIAL",cl:"rad",ts:"Day 0 — 22:04",b:`<p><b>FINDINGS:</b> Hyperdense extra-axial collection right convexity consistent with acute SDH. <span class="hl">Maximum thickness 8 mm.</span> No midline shift. No herniation. No EDH. No SAH. No IVH. No contusion.</p><div class="imp"><div class="implbl">Impression</div>Right acute SDH <b>8 mm</b>. No mass effect.</div>`},
+{t:"CT Head w/o Contrast — +6.5 hrs",cl:"rad",ts:"Day 0 — +6.5 hrs",b:`<p><b>FINDINGS:</b> Stable right SDH 8 mm, unchanged. No expansion. No new hemorrhage.</p><div class="imp"><div class="implbl">Impression</div>Stable right SDH. <b>No progression.</b></div>`},
+{t:"CT Head w/o Contrast — +24 hrs",cl:"rad",ts:"Day 1 — +24 hrs",b:`<p><b>FINDINGS:</b> Right SDH slightly decreased, ~7 mm. Consistent with early <span class="hl">evolution</span>. No new hemorrhage.</p><div class="imp"><div class="implbl">Impression</div>Slightly evolving SDH. <b>No progression. Stable.</b></div>`}
+],
+probs:[{icd:"S06.5X1A",d:"Traumatic SDH w/ LOC ≤30 min",poa:"Yes"},{icd:"I48.91",d:"Atrial fibrillation",poa:"Yes"},{icd:"I10",d:"Essential hypertension",poa:"Yes"}],
+labs:[{n:"Hemoglobin",v:"13.2",r:"13.5–17.5",u:"g/dL",f:"al"},{n:"Platelets",v:"218",r:"150–400",u:"K/µL",f:"an"},{n:"INR",v:"1.1",r:"0.9–1.1",u:"",f:"an"},{n:"PTT",v:"29",r:"25–35",u:"sec",f:"an"},{n:"Creatinine",v:"0.98",r:"0.7–1.2",u:"mg/dL",f:"an"}]},
+
+{id:2,ptName:"Marcus T. [REDACTED]",ptD:["52M","Admit: 07/19/2023","Unit: Trauma ICU"],sc:"SDH+SAH — progression <24 hrs, prior OSH CT",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 14:20",b:`<p><b>HPI:</b> 52M motorcyclist struck at highway speed. GCS at scene <span class="hl">9</span> (E2 V3 M4), intubated in field. <span class="hl">CT obtained at outside hospital ~1.5 hrs prior to our ED arrival.</span> OSH report transferred with patient.</p>`},
+{t:"Neurosurgery Consult — EMERGENCY",cl:"surg",ts:"Day 0 — 14:38",b:`<p>Reviewed OSH and arrival CTs. <span class="hl">SDH clearly progressed</span> comparing OSH to our arrival CT — expansion with worsening midline shift. Patient taken to OR emergently.</p><div class="alrt">⚠ TBI PROGRESSION documented at time 0 from our ED arrival.</div>`},
+{t:"Neurosurgery Progress Note",cl:"surg",ts:"Day 2 — 08:00",b:`<p>Slowly improving post-op. No additional TBI progression on repeat imaging (5 hr and 24.5 hr CTs). No DVT/PE. No bleed complications beyond operative field.</p>`}
+],
+rad:[
+{t:"CT Head — OUTSIDE HOSPITAL (transferred report)",cl:"rad",ts:"~1.5 hrs BEFORE our ED arrival",b:`<p><b>FINDINGS:</b> Left hemispheric acute SDH <span class="hl">maximum thickness 12.5 mm.</span> SAH in left sylvian fissure. No EDH. No IVH. <b>4 mm leftward midline shift.</b></p><div class="imp"><div class="implbl">Impression</div>Acute left SDH (12.5 mm) with SAH.</div>`},
+{t:"CT Head w/o Contrast — ON ARRIVAL (time 0)",cl:"rad",ts:"Day 0 — 14:32",b:`<p><b>COMPARISON:</b> OSH CT ~1.5 hrs prior.</p><p><b>FINDINGS:</b> Left SDH <span class="hl">increased 12.5 → 15 mm.</span> Midline shift 4 → <b>6 mm.</b> SAH unchanged.</p><div class="alrt">⚠ EXPANDING left SDH — urgent neurosurgical evaluation.</div><div class="imp"><div class="implbl">Impression</div>Expanding SDH. <b>Progression vs. OSH CT.</b></div>`},
+{t:"CT Head — POST-OP (+5 hrs)",cl:"rad",ts:"Day 0 — +5 hrs",b:`<p>Post-craniotomy. Residual thin SDH. SAH partially resolved. Midline shift improved 2 mm.</p><div class="imp"><div class="implbl">Impression</div>Post-op, improved. <b>No new progression.</b></div>`},
+{t:"CT Head (+24.5 hrs)",cl:"rad",ts:"Day 1 — +24.5 hrs",b:`<p>Residual SDH stable. SAH resolving. Midline shift 1 mm.</p><div class="imp"><div class="implbl">Impression</div>Stable. <b>No progression.</b></div>`}
+],
+probs:[{icd:"S06.5X4A",d:"Traumatic SDH w/ LOC 6–24 hrs",poa:"Yes"},{icd:"S06.6X1A",d:"Traumatic SAH w/ LOC ≤30 min",poa:"Yes"}],
+labs:[{n:"Hemoglobin",v:"9.4",r:"13.5–17.5",u:"g/dL",f:"al"},{n:"INR",v:"1.3",r:"0.9–1.1",u:"",f:"ah"},{n:"PTT",v:"38",r:"25–35",u:"sec",f:"ah"},{n:"BAL",v:"0.14",r:"<0.08",u:"g/dL",f:"ah"}]},
+
+{id:3,ptName:"Derek L. [REDACTED]",ptD:["34M","Admit: 11/02/2023","Unit: Neuro-ICU"],sc:"Multi-contusion + SAH — progression 24–72 hrs",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 18:30",b:`<p><b>HPI:</b> 34M pedestrian struck by vehicle. GCS <span class="hl">12</span> (E3 V4 M5) on scene and arrival. Scalp/facial trauma. BAL pending.</p>`},
+{t:"Neurosurgery Progress Note",cl:"surg",ts:"Day 1 — +32 hrs",b:`<p>32-hr CT: <span class="hl">Clear expansion of right frontal contusions</span> — <b>TBI progression.</b> Patient neurologically intact. No surgical intervention. Repeat CT in 16–24 hrs.</p>`}
+],
+rad:[
+{t:"CT Head w/o Contrast — INITIAL",cl:"rad",ts:"Day 0 — 18:52",b:`<p><b>FINDINGS:</b><br>• Right frontal: <span class="hl">2 contusions</span> — largest <b>2.8 cm</b>, second 1.4 cm<br>• Left frontal: 1 contusion — 0.9 cm<br>• Right temporal: 1 contusion — 1.1 cm<br>SAH bilateral frontal sulci. No SDH. No EDH. No IVH.</p><div class="imp"><div class="implbl">Impression</div>Multiple contusions, largest <b>2.8 cm right frontal.</b> Bilateral SAH.</div>`},
+{t:"CT Head (+8 hrs)",cl:"rad",ts:"Day 0 — +8 hrs",b:`<p>Contusions similar. SAH stable. No new hemorrhage.</p><div class="imp"><div class="implbl">Impression</div>Stable. <b>No progression.</b></div>`},
+{t:"CT Head (+32 hrs)",cl:"rad",ts:"Day 1 — +32 hrs",b:`<p>Right frontal contusions enlarged. Largest <span class="hl">2.8 → 3.6 cm</span> with edema. Second 1.4 → 2.1 cm. New hemorrhagic component. Left/temporal contusions unchanged.</p><div class="imp"><div class="implbl">Impression</div>Expansion of right frontal contusions. <b>Progression of TBI.</b></div>`}
+],
+probs:[{icd:"S06.3X2A",d:"Focal TBI w/ LOC 31–59 min",poa:"Yes"},{icd:"S06.6X0A",d:"Traumatic SAH w/o LOC",poa:"Yes"},{icd:"V03.10XA",d:"Pedestrian injured, collision with car",poa:"Yes"}],
+labs:[{n:"Hemoglobin",v:"11.8",r:"13.5–17.5",u:"g/dL",f:"al"},{n:"BAL",v:"0.22",r:"<0.08",u:"g/dL",f:"ah"},{n:"INR",v:"1.2",r:"0.9–1.1",u:"",f:"ah"}]},
+
+{id:4,ptName:"Tyler M. [REDACTED]",ptD:["19M","Admit: 09/08/2023","Unit: Trauma ICU"],sc:"EDH — craniotomy, DVT complication",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 15:00",b:`<p><b>HPI:</b> 19M athlete struck on left head during football. Brief LOC at scene, GCS 15 sideline, then <span class="hl">rapid deterioration</span> — GCS 8 (E2 V2 M4) on EMS.</p><p><b>Exam:</b> <span class="hl">Left pupil 6mm dilated, nonreactive.</span> Right 3mm reactive. Emergent neurosurgery activation.</p>`},
+{t:"Operative Note",cl:"surg",ts:"Day 0 — +4 hrs",b:`<p><b>Procedure:</b> Left temporal craniotomy, EDH evacuation. MMA laceration controlled. Complete evacuation.</p>`},
+{t:"ICU Progress Note",cl:"icu",ts:"Day 5 — 16:30",b:`<p>Duplex confirms <b>acute left LE DVT.</b> Hematology/vascular consulted re anticoagulation risk in setting of recent craniotomy.</p><div class="alrt">⚠ DVT ~96 hrs post-ED arrival.</div>`}
+],
+rad:[
+{t:"CT Head w/o Contrast — INITIAL",cl:"rad",ts:"Day 0 — 15:18",b:`<p><b>FINDINGS:</b> Large hyperdense biconvex EDH left temporal region <span class="hl">15 mm</span>, <b>7 mm midline shift.</b> No SDH. No SAH. No IVH. No contusion. Temporal bone fracture at pterion.</p><div class="alrt">⚠ Uncal herniation pattern.</div><div class="imp"><div class="implbl">Impression</div>Acute left EDH <b>15 mm</b>, significant midline shift.</div>`},
+{t:"CT Head — Post-op (+4 hrs)",cl:"rad",ts:"Day 0 — +4 hrs",b:`<p>Post-craniotomy. EDH evacuated. Residual thin fluid, no mass effect. Midline shift resolved.</p><div class="imp"><div class="implbl">Impression</div>Successful evacuation. <b>No progression.</b></div>`},
+{t:"LE Venous Duplex Ultrasound",cl:"rad",ts:"Day 4 — (~96 hrs post-arrival)",b:`<p><b>FINDINGS:</b> Non-compressibility left femoral and popliteal veins — <span class="hl">acute DVT.</span></p><div class="imp"><div class="implbl">Impression</div><b>Acute left LE DVT.</b></div>`}
+],
+probs:[{icd:"S06.4X1A",d:"Epidural hemorrhage w/ LOC ≤30 min",poa:"Yes"},{icd:"I82.402",d:"Acute DVT left lower extremity",poa:"No"}],
+labs:[{n:"Hemoglobin",v:"14.1",r:"13.5–17.5",u:"g/dL",f:"an"},{n:"Platelets",v:"244",r:"150–400",u:"K/µL",f:"an"},{n:"D-Dimer",v:"4.8",r:"<0.5",u:"µg/mL",f:"ah"}]},
+
+{id:5,ptName:"Eleanor W. [REDACTED]",ptD:["81F","Admit: 01/30/2024","Unit: Neuro-ICU"],sc:"IVH + SDH + SAH — delayed bleed",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 11:05",b:`<p><b>HPI:</b> 81F on warfarin (AFib). Found down, unknown duration. GCS <span class="hl">13</span> (E3 V4 M6). INR <b>3.2</b>. 4-factor PCC initiated.</p><p><b>Exam:</b> Alert, confused. PERRL. Mild right-sided drift.</p>`},
+{t:"GI / Hospitalist Note",cl:"gi",ts:"Day 2 — +52 hrs",b:`<p>Hgb drop 10.2 → 7.8 g/dL. <span class="hl">Guaiac positive stool.</span> GI consulted — GI bleed in setting of anticoag reversal. Transfusion ordered.</p><div class="alrt">⚠ GI bleed complication ~52 hrs post-arrival.</div>`}
+],
+rad:[
+{t:"CT Head w/o Contrast — INITIAL",cl:"rad",ts:"Day 0 — 11:20",b:`<p><b>FINDINGS:</b> Left SDH <span class="hl">6 mm.</span> Bilateral IVH occipital horns — <span class="hl">largest 1.2 cm.</span> Left parietal SAH. No EDH. No contusion.</p><div class="imp"><div class="implbl">Impression</div>Left SDH 6 mm, bilateral IVH (largest <b>1.2 cm</b>), SAH.</div>`},
+{t:"CT Head (+7 hrs)",cl:"rad",ts:"Day 0 — +7 hrs",b:`<p>All hemorrhages unchanged.</p><div class="imp"><div class="implbl">Impression</div>Stable. <b>No progression.</b></div>`},
+{t:"CT Head (+24 hrs)",cl:"rad",ts:"Day 1 — +24 hrs",b:`<p>SDH unchanged. IVH stable. SAH slightly resolving.</p><div class="imp"><div class="implbl">Impression</div>Stable. <b>No progression.</b></div>`}
+],
+probs:[{icd:"S06.5X1A",d:"Traumatic SDH",poa:"Yes"},{icd:"S06.36XA",d:"Traumatic IVH",poa:"Yes"},{icd:"S06.6X0A",d:"Traumatic SAH",poa:"Yes"},{icd:"K92.1",d:"Melena (GI bleed)",poa:"No"}],
+labs:[{n:"Hgb Day 0",v:"10.5",r:"12.0–16.0",u:"g/dL",f:"al"},{n:"Hgb Day 2",v:"7.8",r:"12.0–16.0",u:"g/dL",f:"al"},{n:"INR",v:"3.2",r:"0.9–1.1",u:"",f:"ah"},{n:"Guaiac",v:"Positive",r:"Negative",u:"",f:"ah"}]},
+
+{id:6,ptName:"Carlos M. [REDACTED]",ptD:["44M","Admit: 04/12/2024","Unit: Trauma ICU"],sc:"Polytrauma — all injury types, progression both windows",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 22:00",b:`<p><b>HPI:</b> 44M unrestrained driver, high-speed MVA. GCS <span class="hl">7</span> (E2 V1 M4), intubated by EMS. Pan-scan obtained.</p>`},
+{t:"Neurosurgery Note — +6 hrs",cl:"surg",ts:"Day 0 — +6 hrs",b:`<p><span class="hl">Progression of right frontal contusion</span> on 6-hr CT. <b>Early TBI progression within 24 hours.</b></p>`},
+{t:"Neurosurgery Note — +26 hrs",cl:"surg",ts:"Day 1 — +26 hrs",b:`<p>Right frontal contusion expands further on 26-hr CT. <span class="hl">Progression again documented.</span> Falls in <b>24–72 hour window.</b></p>`},
+{t:"ICU Progress Note — +28 hrs",cl:"icu",ts:"Day 2 — +28 hrs",b:`<p>Hgb 9.1 → 7.3. Chest tube output increasing. <span class="hl">Hemothorax — bleed source.</span> Transfusing 2u PRBC.<div class="alrt">⚠ Bleed complication ~28 hrs post-arrival.</div></p>`}
+],
+rad:[
+{t:"CT Head — INITIAL",cl:"rad",ts:"Day 0 — 22:15",b:`<p>• Right SDH: <span class="hl">18 mm</span>, 9 mm shift<br>• Left EDH: <span class="hl">4 mm</span><br>• Right frontal contusion: <span class="hl">1.4 cm</span><br>• SAH: bilateral + basal cisterns<br>• Right IVH: <span class="hl">0.8 cm</span></p><div class="imp"><div class="implbl">Impression</div>Right SDH 18mm, left EDH 4mm, right frontal contusion 1.4cm, SAH, right IVH 0.8cm.</div>`},
+{t:"CT Head Post-op (+6 hrs)",cl:"rad",ts:"Day 0 — +6 hrs",b:`<p>Residual thin SDH. Left EDH unchanged. Right frontal contusion <span class="hl">→ 2.2 cm</span> with edema.</p><div class="imp"><div class="implbl">Impression</div><b>Progression right frontal contusion.</b></div>`},
+{t:"CT Head (+26 hrs)",cl:"rad",ts:"Day 1 — +26 hrs",b:`<p>Right frontal contusion <span class="hl">→ 3.1 cm</span>, significant edema. Others stable.</p><div class="imp"><div class="implbl">Impression</div><b>Further progression right frontal contusion.</b></div>`}
+],
+probs:[{icd:"S06.5X5A",d:"Traumatic SDH",poa:"Yes"},{icd:"S06.4X1A",d:"Epidural hemorrhage",poa:"Yes"},{icd:"S06.3X2A",d:"Focal TBI / contusion",poa:"Yes"},{icd:"S06.6X1A",d:"Traumatic SAH",poa:"Yes"},{icd:"S06.36XA",d:"Traumatic IVH",poa:"Yes"},{icd:"J94.2",d:"Hemothorax",poa:"No"}],
+labs:[{n:"Hgb Day 0",v:"10.1",r:"13.5–17.5",u:"g/dL",f:"al"},{n:"Hgb Day 2",v:"7.3",r:"13.5–17.5",u:"g/dL",f:"al"},{n:"INR",v:"1.4",r:"0.9–1.1",u:"",f:"ah"}]},
+
+{id:7,ptName:"Priya K. [REDACTED]",ptD:["28F","Admit: 06/14/2023","Unit: Neuro-Stepdown"],sc:"Isolated small SAH — no progression (straightforward)",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 14:00",b:`<p><b>HPI:</b> 28F cyclist fell at low speed, struck head without helmet. GCS <span class="hl">15</span>. Mild headache, no LOC.</p><p><b>Exam:</b> Alert, oriented x4. PERRL. No deficits. Scalp abrasion right occiput.</p>`},
+{t:"Discharge Note",cl:"surg",ts:"Day 2 — 10:00",b:`<p>Neurologically intact throughout admission. SAH stable/resolving at 24 hrs. <b>No TBI progression. No complications.</b> Discharged home with return precautions.</p>`}
+],
+rad:[
+{t:"CT Head — INITIAL",cl:"rad",ts:"Day 0 — 14:20",b:`<p>Small SAH in right occipital sulcus. No SDH. No EDH. No IVH. No contusion. Ventricles normal.</p><div class="imp"><div class="implbl">Impression</div>Isolated small right occipital <b>SAH.</b> No other injury.</div>`},
+{t:"CT Head (+24 hrs)",cl:"rad",ts:"Day 1 — +24 hrs",b:`<p>SAH resolving, less conspicuous. No new hemorrhage.</p><div class="imp"><div class="implbl">Impression</div>Resolving SAH. <b>No progression.</b></div>`}
+],
+probs:[{icd:"S06.6X0A",d:"Traumatic SAH w/o LOC",poa:"Yes"},{icd:"V18.9XXA",d:"Pedal cyclist injured",poa:"Yes"}],
+labs:[{n:"Hemoglobin",v:"13.1",r:"12.0–16.0",u:"g/dL",f:"an"},{n:"Platelets",v:"276",r:"150–400",u:"K/µL",f:"an"},{n:"Urine HCG",v:"Negative",r:"Negative",u:"",f:"an"}]},
+
+{id:8,ptName:"Robert A. [REDACTED]",ptD:["55M","Admit: 08/21/2023","Unit: Neuro-ICU"],sc:"Multi-contusion, borderline size, progression 24–72 hrs",
+notes:[
+{t:"ED Physician Note",cl:"",ts:"Day 0 — 09:30",b:`<p><b>HPI:</b> 55M, no PMH, fell from ladder ~10 ft. GCS <span class="hl">14</span> (E3 V5 M6). Headache, no LOC. Occipital scalp hematoma.</p>`},
+{t:"Neurosurgery Progress Note",cl:"surg",ts:"Day 2 — +48 hrs",b:`<p>48-hr CT confirms <span class="hl">progression of right parietal contusions</span> — <b>TBI progression in the 24–72 hour window.</b> Patient neurologically stable. Continue conservative management.</p>`}
+],
+rad:[
+{t:"CT Head — INITIAL",cl:"rad",ts:"Day 0 — 09:52",b:`<p>Right parietal lobe: <span class="hl">2 contusions</span> — largest <b>2.1 cm</b>, second 0.9 cm. No other contusions. No SDH. No EDH. No SAH. No IVH.</p><div class="imp"><div class="implbl">Impression</div>Two right parietal contusions, largest <b>2.1 cm.</b></div>`},
+{t:"CT Head (+12 hrs)",cl:"rad",ts:"Day 0 — +12 hrs",b:`<p>Right parietal contusions unchanged.</p><div class="imp"><div class="implbl">Impression</div>Stable. <b>No progression.</b></div>`},
+{t:"CT Head (+48 hrs)",cl:"rad",ts:"Day 2 — +48 hrs",b:`<p>Right parietal contusions enlarged. Largest <span class="hl">2.1 → 3.2 cm</span>. Second 0.9 → 1.4 cm. Surrounding edema.</p><div class="imp"><div class="implbl">Impression</div><b>Interval enlargement — TBI progression.</b></div>`}
+],
+probs:[{icd:"S06.3X1A",d:"Focal TBI w/ LOC ≤30 min",poa:"Yes"},{icd:"W11.XXXA",d:"Fall from ladder",poa:"Yes"}],
+labs:[{n:"Hemoglobin",v:"14.8",r:"13.5–17.5",u:"g/dL",f:"an"},{n:"Platelets",v:"231",r:"150–400",u:"K/µL",f:"an"},{n:"INR",v:"1.0",r:"0.9–1.1",u:"",f:"an"}]}
+];
+
+function SF(){return{tbiType:[
+{id:"sdh",lbl:"SDH Present",vn:"TBI_Type_Subdural",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"sdh_sz",lbl:"SDH Size (mm)",vn:"TBI_Type_Subdural_size",tp:"num",hint:"Initial CT only. Blank if absent."},
+{id:"edh",lbl:"EDH Present",vn:"TBI_Type_Epidural",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"edh_sz",lbl:"EDH Size (mm)",vn:"TBI_Type_Epidural_size",tp:"num",hint:"Initial CT only. Blank if absent."},
+{id:"cont",lbl:"Contusion Present",vn:"TBI_Type_Contusion",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"multi",lbl:"Multi-Contusion ≥2/lobe",vn:"TBI_Type_Multi_Contusions",tp:"sel",opts:["","0 — No","1 — Yes"],hint:"Blank if no contusion."},
+{id:"cont_sz",lbl:"Largest Contusion (cm)",vn:"TBI_Type_Contusion_size",tp:"num",hint:"Initial CT, cm. Blank if absent."},
+{id:"sah",lbl:"SAH Present",vn:"TBI_Type_SAH",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"ivh",lbl:"IVH Present",vn:"TBI_Type_IVH",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"ivh_sz",lbl:"Largest IVH (cm)",vn:"TBI_Type_IVH_size",tp:"num",hint:"cm. Blank if absent."}
+],headCT:[
+{id:"prior_ct",lbl:"Head CT Prior to Arrival",vn:"Prior_toadmit_headCT",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"hrs_init",lbl:"Hrs → Initial CT",vn:"timetil_init_headCT",tp:"num",hint:"Only if prior to arrival; else blank."},
+{id:"hrs_2nd",lbl:"Hrs → 2nd CT",vn:"timetil_second_headCT",tp:"num",hint:"Hours from ED arrival."},
+{id:"hrs_3rd",lbl:"Hrs → 3rd CT",vn:"timetil_third_headCT",tp:"num",hint:"Hours from ED arrival."}
+],progression:[
+{id:"prog",lbl:"TBI Progression (Any)",vn:"Comp_TBI_progression",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"prog24",lbl:"Progression < 24 hrs",vn:"Comp_TBI_progression_less_24hrs",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"prog72",lbl:"Progression 24–72 hrs",vn:"Comp_TBI_progression_less_72hrs",tp:"sel",opts:["","0 — No","1 — Yes"],hint:"⚠ Evolution ≠ Progression"},
+{id:"hrs_prog",lbl:"Hrs → Last Progression CT",vn:"Hrs_til_TBI_progression",tp:"num",hint:"Latest CT noting progression."}
+],complications:[
+{id:"bleed",lbl:"Bleed (Any)",vn:"Comp_Bleed",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"dvtpe",lbl:"DVT/PE (Acute)",vn:"Comp_DVT_PE",tp:"sel",opts:["","0 — No","1 — Yes"]},
+{id:"hrs_vte",lbl:"Hrs → VTE/PE",vn:"OUTCOME_hrstil_DVT_PE",tp:"num",hint:"Blank if none."},
+{id:"hrs_bleed",lbl:"Hrs → Bleed",vn:"OUTCOME_hrstil_bleed",tp:"num",hint:"Blank if none."}
+]};}
+
+let cc=null,ct='notes';
+const sd={},done={};
+
+function init(){
+  const nl=document.getElementById('cnl');
+  CASES.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='ci';d.id='nav-'+c.id;d.onclick=()=>loadC(c.id);
+    d.innerHTML=`<div class="cnum">${c.id}</div><div style="font-size:11px;line-height:1.3">Case ${c.id}<br><span style="font-size:10px;color:rgba(255,255,255,.5)">${c.sc.split('—')[0].trim()}</span></div><div class="cstatus" id="sts-${c.id}">—</div>`;
+    nl.appendChild(d);
+  });
+  buildDots();
+}
+
+function buildDots(){
+  const de=document.getElementById('pdots');de.innerHTML='';
+  CASES.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='dot'+(done[c.id]?' done':(cc&&cc.id===c.id?' active':''));
+    d.id='dot-'+c.id;de.appendChild(d);
+  });
+  document.getElementById('pfrac').textContent=Object.values(done).filter(Boolean).length+'/8';
+}
+
+function loadC(id){
+  cc=CASES.find(c=>c.id===id);if(!cc)return;ct='notes';
+  document.getElementById('ptname').textContent=cc.ptName;
+  document.getElementById('ptdetail').innerHTML=cc.ptD.map(d=>`<span>${d}</span>`).join('');
+  document.querySelectorAll('.ci').forEach(e=>e.classList.remove('active'));
+  document.getElementById('nav-'+id).classList.add('active');
+  document.getElementById('welcome').style.display='none';
+  const ca=document.getElementById('ca');ca.style.display='flex';
+  buildTabs();renderTab('notes');renderForm();buildDots();
+}
+
+function loadS(){
+  cc=null;
+  document.getElementById('ptname').textContent='Module 0 — Screening';
+  document.getElementById('ptdetail').innerHTML='<span>6 screening cases</span><span>Inclusion/exclusion criteria practice</span>';
+  document.querySelectorAll('.ci').forEach(e=>e.classList.remove('active'));
+  document.getElementById('nav-s').classList.add('active');
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('ca').style.display='flex';
+  document.getElementById('tabbar').innerHTML=`<div class="tab active">📋 Screening Cases</div>`;
+  document.getElementById('cc').innerHTML=buildSC();
+  const fp=document.getElementById('fp');
+  fp.innerHTML=`<div id="fph"><h3>📋 Module 0</h3><p>Record your verdict before revealing each answer.</p></div>
+  <div class="fsec"><div class="fstitle">Your Verdicts</div>${['A','B','C','D','E','F'].map(l=>`<div class="ff"><label>Case ${l}</label><select onchange="this.classList.toggle('filled',this.value!='')"><option value="">— Select —</option><option>INCLUDE</option><option>EXCLUDE</option></select></div>`).join('')}</div>
+  <div class="fsec" style="font-size:11px;color:var(--g4);line-height:1.6">Answers revealed via ▶ Reveal Answer in each case above.</div>`;
+}
+
+function buildSC(){
+  const cases=[
+    {l:'A',v:'INCLUDE',vc:'#1E8449',vb:'#E2EFDA',sc:'24M, SDH — qualifies',admit:'March 14, 2024',codes:['S06.5X1A — Traumatic SDH w/ LOC ≤30 min'],age:'24',excl:'None met.',exp:'INCLUDE. S06.5X1A ∈ S06.5* (qualifying). Age ≥18, admitted after July 2022, no exclusions.'},
+    {l:'B',v:'EXCLUDE',vc:'#C0392B',vb:'#FDECEA',sc:'19F, concussion only — does NOT qualify',admit:'September 3, 2023',codes:['S06.0X0A — Concussion w/o LOC'],age:'19',excl:'None of the 5 exclusion criteria met.',exp:'EXCLUDE. S06.0X0A ∈ S06.0* (Concussion) — explicitly excluded. The data dictionary states: Do not include S06.0*.'},
+    {l:'C',v:'EXCLUDE',vc:'#C0392B',vb:'#FDECEA',sc:'71M, SDH — dies within 24 hours',admit:'November 7, 2023 (ED arrival 02:14)',codes:['S06.5X5A — Traumatic SDH w/ LOC >24 hrs'],age:'71',excl:'(1) Death at 09:47 — ~7.5 hrs post-arrival. (2) Comfort care at 06:30 — ~4.3 hrs post-arrival.',exp:'EXCLUDE. Two criteria fire: death within 24 hrs AND comfort care within 72 hrs. Either alone is sufficient.'},
+    {l:'D',v:'EXCLUDE',vc:'#C0392B',vb:'#FDECEA',sc:'58F, SAH — pre-existing IVC filter',admit:'February 22, 2024',codes:['S06.6X1A — Traumatic SAH w/ LOC ≤30 min'],age:'58',excl:'IVC filter in situ. Prior DVT 4 yrs ago — >6 months, does NOT trigger VTE exclusion.',exp:'EXCLUDE — IVC filter already in place. Note: DVT >6 months ago does not count as existing VTE on admission.'},
+    {l:'E',v:'EXCLUDE',vc:'#C0392B',vb:'#FDECEA',sc:'66M, diffuse TBI — mechanical heart valve',admit:'August 10, 2023',codes:['S06.2X3A — Diffuse TBI w/ LOC 1–5:59 hrs'],age:'66',excl:'Mechanical aortic valve replacement (confirmed on echo and surgical history).',exp:'EXCLUDE — mechanical heart valve. S06.2* would otherwise qualify. Valve alone is sufficient.'},
+    {l:'F',v:'INCLUDE',vc:'#1E8449',vb:'#E2EFDA',sc:'45M, IVH + cerebral edema — prior DVT >6 months',admit:'May 5, 2024',codes:['S06.1X2A — Traumatic cerebral edema','S06.34XA — Traumatic IVH'],age:'45',excl:'Prior DVT 8 months ago — outside 6-month window. No IVC filter. No valve/VAD.',exp:'INCLUDE. Both codes qualify. DVT was 8 months ago — exceeds the 6-month lookback. No other exclusions met.'},
+  ];
+  return `<div class="mbbanner"><div class="mbi">🔍</div><div><h3>Module 0 — Inclusion &amp; Exclusion Screening</h3><p>Decide INCLUDE or EXCLUDE for each case, then reveal the answer.</p></div></div>`+
+  cases.map(c=>`<div class="nc" style="border-left:4px solid ${c.vc}">
+    <div class="nch" style="background:${c.vc}"><span class="ntype">Screening Case ${c.l} — ${c.sc}</span></div>
+    <div class="ncb">
+      <div class="fl"><span class="flbl">Admission date:</span><span class="fval">${c.admit}</span></div>
+      <div class="fl"><span class="flbl">Age:</span><span class="fval">${c.age}</span></div>
+      <div style="font-weight:700;font-size:11px;color:var(--navy);margin:8px 0 4px">ICD-10 CODES:</div>
+      ${c.codes.map(x=>`<div style="font-family:var(--mono);font-size:11px;color:var(--blue);padding:3px 0;border-bottom:1px solid var(--g2)">${x}</div>`).join('')}
+      <div class="fl" style="margin-top:8px"><span class="flbl">Exclusion check:</span><span class="fval">${c.excl}</span></div>
+      <details style="margin-top:10px">
+        <summary style="cursor:pointer;font-size:11px;font-weight:700;color:var(--g4);user-select:none">▶ Reveal Answer</summary>
+        <div style="margin-top:8px;padding:10px;background:${c.vb};border-radius:4px;border:1px solid ${c.vc}">
+          <span style="font-size:16px;font-weight:800;color:${c.vc}">${c.v}</span>
+          <p style="margin-top:6px;font-size:12px;color:var(--g6)">${c.exp}</p>
+        </div>
+      </details>
+    </div>
+  </div>`).join('');
+}
+
+const TABS=[{id:'notes',lbl:'Notes',ic:'📝'},{id:'radiology',lbl:'Radiology',ic:'🩻'},{id:'problems',lbl:'Problem List',ic:'📋'},{id:'labs',lbl:'Labs',ic:'🧪'}];
+
+function buildTabs(){
+  const bar=document.getElementById('tabbar');bar.innerHTML='';
+  TABS.forEach(tb=>{
+    const d=document.createElement('div');
+    d.className='tab'+(tb.id===ct?' active':'');d.id='tb-'+tb.id;d.onclick=()=>swTab(tb.id);
+    let cnt='';
+    if(tb.id==='notes')cnt=cc.notes.length;
+    if(tb.id==='radiology')cnt=cc.rad.length;
+    if(tb.id==='labs')cnt=cc.labs.length;
+    d.innerHTML=`${tb.ic} ${tb.lbl}${cnt?`<span class="tcnt">${cnt}</span>`:''}`;
+    bar.appendChild(d);
+  });
+}
+function swTab(id){ct=id;document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));document.getElementById('tb-'+id).classList.add('active');renderTab(id);}
+function renderTab(id){const c=document.getElementById('cc');if(!cc)return;if(id==='notes')c.innerHTML=cc.notes.map(rCard).join('');else if(id==='radiology')c.innerHTML=cc.rad.map(rCard).join('');else if(id==='problems')c.innerHTML=rProbs();else if(id==='labs')c.innerHTML=rLabs();}
+function rCard(n){return`<div class="nc ${n.cl}"><div class="nch"><span class="ntype">${n.t}</span><span class="nmeta">${n.ts}</span></div><div class="ncb">${n.b}</div></div>`;}
+function rProbs(){return`<div style="margin-bottom:10px;font-size:12px;color:var(--g4)">All diagnosis codes for this encounter.</div><table class="ptbl"><thead><tr><th>#</th><th>ICD-10-CM</th><th>Description</th><th>POA</th></tr></thead><tbody>${cc.probs.map((p,i)=>`<tr><td>${i+1}</td><td class="icd">${p.icd}</td><td>${p.d}</td><td class="${p.poa==='Yes'?'sa':'sp'}">${p.poa}</td></tr>`).join('')}</tbody></table>`;}
+function rLabs(){return`<table class="ltbl"><thead><tr><th>Test</th><th>Result</th><th>Reference Range</th></tr></thead><tbody>${cc.labs.map(l=>`<tr><td>${l.n}</td><td class="lab ${l.f==='ah'?'ah':l.f==='al'?'al':'an'}">${l.v}${l.u?' '+l.u:''}${l.f==='ah'?' ↑':l.f==='al'?' ↓':''}</td><td style="color:var(--g4);font-size:11px">${l.r}${l.u?' '+l.u:''}</td></tr>`).join('')}</tbody></table>`;}
+
+function renderForm(){
+  if(!cc)return;
+  const fp=document.getElementById('fp');
+  const data=sd[cc.id]||{};
+  const fields=SF();
+  const total=Object.values(fields).flat().length;
+  const filled=Object.keys(data).filter(k=>data[k]!=='').length;
+  const pct=Math.round(filled/total*100);
+  function rs(title,flds){
+    return`<div class="fsec"><div class="fstitle">${title}</div>${flds.map(f=>{
+      const v=data[f.id]!==undefined?data[f.id]:'';
+      const fc=v!==''?'filled':'';
+      if(f.tp==='sel'){const opts=f.opts.map(o=>`<option value="${o}" ${o===v?'selected':''}>${o||'— Select —'}</option>`).join('');
+        return`<div class="ff"><label>${f.lbl}</label><code class="vn">${f.vn}</code><select class="${fc}" onchange="sv('${f.id}',this.value,this)">${opts}</select>${f.hint?`<div class="fhint">${f.hint}</div>`:''}</div>`;}
+      return`<div class="ff"><label>${f.lbl}</label><code class="vn">${f.vn}</code><input type="number" step="0.1" class="${fc}" value="${v}" placeholder="—" oninput="sv('${f.id}',this.value,this)">${f.hint?`<div class="fhint">${f.hint}</div>`:''}</div>`;
+    }).join('')}</div>`;
+  }
+  fp.innerHTML=`<div id="fph"><h3>📝 Data Entry — Case ${cc.id}</h3><p>Abstract variables from the chart. Check Excel Answer Key when done.</p></div>
+  <div style="padding:8px 14px;border-bottom:1px solid var(--g2)"><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--g4);margin-bottom:4px"><span>Fields completed</span><span id="fcount">${filled}/${total}</span></div><div style="height:4px;background:var(--g2);border-radius:2px"><div id="fbar" style="height:100%;width:${pct}%;background:var(--teal);border-radius:2px;transition:width .3s"></div></div></div>
+  ${rs('TBI Type (Initial CT)',fields.tbiType)}${rs('Head CT Logistics',fields.headCT)}${rs('TBI Progression',fields.progression)}${rs('Complications (Manual)',fields.complications)}
+  <button class="subbtn" onclick="markDone()">📊 Submit &amp; Grade Case ${cc.id}</button>
+  <div style="font-size:10px;color:var(--g4);padding:0 14px 12px;font-style:italic">You can re-submit after changing answers.</div>`;
+}
+
+function sv(fid,val,el){
+  if(!cc)return;
+  if(!sd[cc.id])sd[cc.id]={};
+  sd[cc.id][fid]=val;
+  el.classList.toggle('filled',val!=='');
+  const fields=SF();const data=sd[cc.id];
+  const total=Object.values(fields).flat().length;
+  const filled=Object.keys(data).filter(k=>data[k]!=='').length;
+  const pct=Math.round(filled/total*100);
+  const bar=document.getElementById('fbar');const cnt=document.getElementById('fcount');
+  if(bar)bar.style.width=pct+'%';if(cnt)cnt.textContent=`${filled}/${total}`;
+}
+
+// ── ANSWER KEY ────────────────────────────────────────────────────────────────
+// null = blank/not applicable (not scored as wrong if student leaves blank)
+// For numeric fields: [expected, tolerance] — within ±tolerance is correct
+const AK={
+  1:{sdh:"1 — Yes",sdh_sz:[8,0.5],edh:"0 — No",edh_sz:null,cont:"0 — No",multi:null,cont_sz:null,sah:"0 — No",ivh:"0 — No",ivh_sz:null,
+     prior_ct:"0 — No",hrs_init:null,hrs_2nd:[6.5,0.5],hrs_3rd:[24,1],
+     prog:"0 — No",prog24:"0 — No",prog72:"0 — No",hrs_prog:null,
+     bleed:"0 — No",dvtpe:"0 — No",hrs_vte:null,hrs_bleed:null},
+  2:{sdh:"1 — Yes",sdh_sz:[12.5,0.5],edh:"0 — No",edh_sz:null,cont:"0 — No",multi:null,cont_sz:null,sah:"1 — Yes",ivh:"0 — No",ivh_sz:null,
+     prior_ct:"1 — Yes",hrs_init:[-1.5,0.5],hrs_2nd:[5,0.5],hrs_3rd:[24.5,1],
+     prog:"1 — Yes",prog24:"1 — Yes",prog72:"0 — No",hrs_prog:[0,0.5],
+     bleed:"0 — No",dvtpe:"0 — No",hrs_vte:null,hrs_bleed:null},
+  3:{sdh:"0 — No",sdh_sz:null,edh:"0 — No",edh_sz:null,cont:"1 — Yes",multi:"1 — Yes",cont_sz:[2.8,0.2],sah:"1 — Yes",ivh:"0 — No",ivh_sz:null,
+     prior_ct:"0 — No",hrs_init:null,hrs_2nd:[8,0.5],hrs_3rd:[32,1],
+     prog:"1 — Yes",prog24:"0 — No",prog72:"1 — Yes",hrs_prog:[32,1],
+     bleed:"0 — No",dvtpe:"0 — No",hrs_vte:null,hrs_bleed:null},
+  4:{sdh:"0 — No",sdh_sz:null,edh:"1 — Yes",edh_sz:[15,0.5],cont:"0 — No",multi:null,cont_sz:null,sah:"0 — No",ivh:"0 — No",ivh_sz:null,
+     prior_ct:"0 — No",hrs_init:null,hrs_2nd:[4,0.5],hrs_3rd:null,
+     prog:"0 — No",prog24:"0 — No",prog72:"0 — No",hrs_prog:null,
+     bleed:"0 — No",dvtpe:"1 — Yes",hrs_vte:[96,4],hrs_bleed:null},
+  5:{sdh:"1 — Yes",sdh_sz:[6,0.5],edh:"0 — No",edh_sz:null,cont:"0 — No",multi:null,cont_sz:null,sah:"1 — Yes",ivh:"1 — Yes",ivh_sz:[1.2,0.1],
+     prior_ct:"0 — No",hrs_init:null,hrs_2nd:[7,0.5],hrs_3rd:[24,1],
+     prog:"0 — No",prog24:"0 — No",prog72:"0 — No",hrs_prog:null,
+     bleed:"1 — Yes",dvtpe:"0 — No",hrs_vte:null,hrs_bleed:[52,2]},
+  6:{sdh:"1 — Yes",sdh_sz:[18,0.5],edh:"1 — Yes",edh_sz:[4,0.5],cont:"1 — Yes",multi:"0 — No",cont_sz:[1.4,0.2],sah:"1 — Yes",ivh:"1 — Yes",ivh_sz:[0.8,0.1],
+     prior_ct:"0 — No",hrs_init:null,hrs_2nd:[6,0.5],hrs_3rd:[26,1],
+     prog:"1 — Yes",prog24:"1 — Yes",prog72:"1 — Yes",hrs_prog:[26,1],
+     bleed:"1 — Yes",dvtpe:"0 — No",hrs_vte:null,hrs_bleed:[28,2]},
+  7:{sdh:"0 — No",sdh_sz:null,edh:"0 — No",edh_sz:null,cont:"0 — No",multi:null,cont_sz:null,sah:"1 — Yes",ivh:"0 — No",ivh_sz:null,
+     prior_ct:"0 — No",hrs_init:null,hrs_2nd:[24,1],hrs_3rd:null,
+     prog:"0 — No",prog24:"0 — No",prog72:"0 — No",hrs_prog:null,
+     bleed:"0 — No",dvtpe:"0 — No",hrs_vte:null,hrs_bleed:null},
+  8:{sdh:"0 — No",sdh_sz:null,edh:"0 — No",edh_sz:null,cont:"1 — Yes",multi:"1 — Yes",cont_sz:[2.1,0.2],sah:"0 — No",ivh:"0 — No",ivh_sz:null,
+     prior_ct:"0 — No",hrs_init:null,hrs_2nd:[12,0.5],hrs_3rd:[48,1],
+     prog:"1 — Yes",prog24:"0 — No",prog72:"1 — Yes",hrs_prog:[48,1],
+     bleed:"0 — No",dvtpe:"0 — No",hrs_vte:null,hrs_bleed:null}
+};
+
+const FIELD_LABELS={
+  sdh:"SDH Present",sdh_sz:"SDH Size (mm)",edh:"EDH Present",edh_sz:"EDH Size (mm)",
+  cont:"Contusion Present",multi:"Multi-Contusion ≥2/lobe",cont_sz:"Largest Contusion (cm)",
+  sah:"SAH Present",ivh:"IVH Present",ivh_sz:"IVH Size (cm)",
+  prior_ct:"Prior Head CT",hrs_init:"Hrs → Initial CT",hrs_2nd:"Hrs → 2nd CT",hrs_3rd:"Hrs → 3rd CT",
+  prog:"TBI Progression (Any)",prog24:"Progression <24 hrs",prog72:"Progression 24–72 hrs",hrs_prog:"Hrs → Last Progression CT",
+  bleed:"Bleed (Any)",dvtpe:"DVT/PE",hrs_vte:"Hrs → VTE/PE",hrs_bleed:"Hrs → Bleed"
+};
+
+// Grade a single case — returns {correct, total, results:{fid:{status,student,answer}}}
+function gradeCase(caseId){
+  const key=AK[caseId];
+  const student=sd[caseId]||{};
+  let correct=0,total=0;
+  const results={};
+  Object.keys(key).forEach(fid=>{
+    const ans=key[fid];
+    const sval=student[fid]!==undefined?student[fid]:'';
+    // null answer key = field should be blank; if student left blank → correct; if filled → wrong
+    if(ans===null){
+      if(sval===''||sval===undefined||sval===null){results[fid]={status:'correct',student:'(blank)',answer:'(blank — not applicable)'};correct++;total++;}
+      else{results[fid]={status:'wrong',student:sval,answer:'(blank — not applicable)'};total++;}
+      return;
+    }
+    total++;
+    if(Array.isArray(ans)){
+      // numeric with tolerance
+      const sv=parseFloat(sval);
+      const expected=ans[0],tol=ans[1];
+      if(!isNaN(sv)&&Math.abs(sv-expected)<=tol){results[fid]={status:'correct',student:sval,answer:expected};correct++;}
+      else{results[fid]={status:'wrong',student:sval===''?'(blank)':sval,answer:expected+(tol>0?' ±'+tol:'')+''};}
+    } else {
+      // select / string match
+      if(sval===ans){results[fid]={status:'correct',student:sval,answer:ans};correct++;}
+      else{results[fid]={status:'wrong',student:sval===''?'(blank)':sval,answer:ans};}
+    }
+  });
+  return{correct,total,results};
+}
+
+function gradeAll(){
+  let gc=0,gt=0;
+  const byCase={};
+  CASES.forEach(c=>{const r=gradeCase(c.id);gc+=r.correct;gt+=r.total;byCase[c.id]=r;});
+  return{gc,gt,byCase};
+}
+
+// ── MARK DONE WITH GRADING ───────────────────────────────────────────────────
+function markDone(){
+  if(!cc)return;
+  const gr=gradeCase(cc.id);
+  done[cc.id]=true;
+  grades[cc.id]=gr;
+  // Re-render form with inline feedback
+  renderFormGraded(gr);
+  const s=document.getElementById('sts-'+cc.id);
+  if(s){
+    const pct=Math.round(gr.correct/gr.total*100);
+    s.textContent=pct+'%';
+    s.style.color=pct>=80?'#4ade80':pct>=60?'#facc15':'#f87171';
+  }
+  const n=document.getElementById('nav-'+cc.id);if(n)n.classList.add('done');
+  buildDots();
+}
+
+const grades={};
+
+function renderFormGraded(gr){
+  if(!cc)return;
+  const fp=document.getElementById('fp');
+  const data=sd[cc.id]||{};
+  const fields=SF();
+  const pct=Math.round(gr.correct/gr.total*100);
+  const scoreColor=pct>=80?'var(--green)':pct>=60?'var(--amber)':'var(--red)';
+  const grade=pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';
+
+  function rs(title,flds){
+    return`<div class="fsec"><div class="fstitle">${title}</div>${flds.map(f=>{
+      const res=gr.results[f.id];
+      if(!res)return'';
+      const isC=res.status==='correct';
+      const icon=isC?'✓':'✗';
+      const bdr=isC?'var(--green)':'var(--red)';
+      const bg=isC?'var(--ltgreen)':'var(--ltred)';
+      return`<div class="ff" style="border-left:3px solid ${bdr};padding-left:8px;background:${bg};border-radius:0 4px 4px 0;margin-bottom:6px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <label style="color:${bdr}">${icon} ${f.lbl}</label>
+        </div>
+        <code class="vn">${f.vn}</code>
+        <div style="font-size:11px;margin-top:2px">
+          <span style="color:var(--g5)">Your answer: </span><b style="font-family:var(--mono)">${res.student}</b>
+          ${!isC?`<br><span style="color:var(--green)">Correct: </span><b style="font-family:var(--mono);color:var(--green)">${res.answer}</b>`:''}
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }
+
+  fp.innerHTML=`<div id="fph" style="background:${scoreColor}">
+    <h3>📊 Case ${cc.id} Results</h3>
+    <p>${gr.correct}/${gr.total} correct &nbsp;|&nbsp; <b style="font-size:14px">${pct}% — ${grade}</b></p>
+  </div>
+  <div style="padding:10px 14px;border-bottom:1px solid var(--g2);background:#fff">
+    <div style="height:8px;background:var(--g2);border-radius:4px;overflow:hidden">
+      <div style="height:100%;width:${pct}%;background:${scoreColor};border-radius:4px;transition:width .5s"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--g4);margin-top:4px">
+      <span>${gr.correct} correct</span><span>${gr.total-gr.correct} incorrect</span>
+    </div>
+  </div>
+  ${rs('TBI Type (Initial CT)',fields.tbiType)}
+  ${rs('Head CT Logistics',fields.headCT)}
+  ${rs('TBI Progression',fields.progression)}
+  ${rs('Complications (Manual)',fields.complications)}
+  <button class="subbtn" style="background:var(--navy)" onclick="openPM()">📊 View Full Report Card</button>`;
+}
+
+// ── PROGRESS MODAL + REPORT CARD ─────────────────────────────────────────────
+function openPM(){
+  const modal=document.getElementById('pm');
+  const all=gradeAll();
+  const completedCases=CASES.filter(c=>done[c.id]);
+  const hasGrades=completedCases.length>0;
+
+  let reportCard='';
+  if(hasGrades){
+    const overallPct=Math.round(all.gc/all.gt*100);
+    const grade=overallPct>=90?'A':overallPct>=80?'B':overallPct>=70?'C':overallPct>=60?'D':'F';
+    const scoreColor=overallPct>=80?'#1E8449':overallPct>=60?'#E67E22':'#C0392B';
+    reportCard=`<div style="background:${scoreColor};border-radius:6px;padding:14px 16px;margin-bottom:16px;color:#fff">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;opacity:.8">Overall Score (${completedCases.length} cases graded)</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-top:4px">
+        <span style="font-size:32px;font-weight:800">${grade}</span>
+        <span style="font-size:18px;font-weight:600">${all.gc}/${all.gt} &nbsp;(${overallPct}%)</span>
+      </div>
+      <div style="height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:8px">
+        <div style="height:100%;width:${overallPct}%;background:#fff;border-radius:3px"></div>
+      </div>
+    </div>`;
+  }
+
+  const caseRows=CASES.map(c=>{
+    const gr=grades[c.id];
+    const isDone=done[c.id];
+    const isStarted=(sd[c.id]&&Object.keys(sd[c.id]).filter(k=>sd[c.id][k]!=='').length>0);
+    const pct=gr?Math.round(gr.correct/gr.total*100):0;
+    const scoreColor=pct>=80?'#1E8449':pct>=60?'#E67E22':'#C0392B';
+    const grade=isDone?(pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F'):'';
+    return`<div class="prow" style="cursor:pointer" onclick="loadC(${c.id});closePM()">
+      <div class="pcnum ${isDone?'done':isStarted?'ip':''}">${isDone?grade:c.id}</div>
+      <div style="flex:1">
+        <div style="font-size:12px;color:var(--g6)"><b>Case ${c.id}</b> — ${c.sc}</div>
+        <div class="pbw" style="margin-top:5px">
+          <div class="pb" style="width:${isDone?pct:0}%;background:${scoreColor}"></div>
+        </div>
+      </div>
+      <div style="text-align:right;min-width:52px">
+        ${isDone?`<div style="font-size:13px;font-weight:700;color:${scoreColor}">${pct}%</div><div style="font-size:10px;color:var(--g4)">${gr.correct}/${gr.total}</div>`:`<div style="font-size:11px;color:var(--g4)">${isStarted?'In progress':'Not started'}</div>`}
+      </div>
+    </div>`;
+  }).join('');
+
+  // Section breakdown across all graded cases
+  let sectionBreak='';
+  if(hasGrades){
+    const sections={
+      'TBI Type':['sdh','sdh_sz','edh','edh_sz','cont','multi','cont_sz','sah','ivh','ivh_sz'],
+      'Head CT Logistics':['prior_ct','hrs_init','hrs_2nd','hrs_3rd'],
+      'TBI Progression':['prog','prog24','prog72','hrs_prog'],
+      'Complications':['bleed','dvtpe','hrs_vte','hrs_bleed']
+    };
+    sectionBreak=`<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--g2)">
+      <div style="font-size:11px;font-weight:700;color:var(--g4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px">Score by Section</div>
+      ${Object.entries(sections).map(([sec,fids])=>{
+        let sc=0,st=0;
+        completedCases.forEach(c=>{
+          const gr=grades[c.id];if(!gr)return;
+          fids.forEach(fid=>{if(gr.results[fid]){st++;if(gr.results[fid].status==='correct')sc++;}});
+        });
+        const p=st>0?Math.round(sc/st*100):0;
+        const col=p>=80?'#1E8449':p>=60?'#E67E22':'#C0392B';
+        return`<div style="margin-bottom:8px">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--g5);margin-bottom:3px">
+            <span>${sec}</span><span style="font-weight:600;color:${col}">${p}% (${sc}/${st})</span>
+          </div>
+          <div class="pbw"><div class="pb" style="width:${p}%;background:${col}"></div></div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  document.getElementById('pmb').innerHTML=reportCard+caseRows+sectionBreak;
+  modal.classList.add('show');
+}
+
+function closePM(){document.getElementById('pm').classList.remove('show');}
+document.getElementById('pm').addEventListener('click',function(e){if(e.target===this)closePM();});
+init();
+</script></body></html>
